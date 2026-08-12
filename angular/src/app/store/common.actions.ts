@@ -13,9 +13,6 @@ export const articleSubmitted = createAction(
   props<{ payload: ArticleResponse }>(),
 );
 
-export const deleteArticle = createAction(types.DELETE_ARTICLE);
-
-export const articlePageUnloaded = createAction(types.ARTICLE_PAGE_UNLOADED);
 export const editorPageUnloaded = createAction(types.EDITOR_PAGE_UNLOADED);
 export const homePageUnloaded = createAction(types.HOME_PAGE_UNLOADED);
 export const profilePageUnloaded = createAction(types.PROFILE_PAGE_UNLOADED);

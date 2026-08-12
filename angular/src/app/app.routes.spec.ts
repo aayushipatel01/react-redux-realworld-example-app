@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, UrlSegment, provideRouter } from '@angular/router';
 
 import { profileFavoritesMatcher, profileMatcher, routes } from './app.routes';
+import { ArticleComponent } from './components/article/article.component';
 import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { PlaceholderComponent } from './components/placeholder/placeholder.component';
@@ -35,7 +36,7 @@ describe('routes', () => {
       params: { slug: 'my-slug' },
     });
     expect(await resolve('/article/my-slug')).toEqual({
-      component: PlaceholderComponent,
+      component: ArticleComponent,
       params: { id: 'my-slug' },
     });
     expect(await resolve('/settings')).toEqual({ component: SettingsComponent, params: {} });

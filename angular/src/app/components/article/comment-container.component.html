@@ -1,0 +1,34 @@
+<div class="col-xs-12 col-md-8 offset-md-2" *ngIf="currentUser; else signedOut">
+  <div>
+    <!-- React wrote `<list-errors errors={...}>`, an unknown element that rendered nothing;
+         the ported ListErrorsComponent actually shows the comment errors. -->
+    <app-list-errors [errors]="errors"></app-list-errors>
+    <app-comment-input
+      [currentUser]="currentUser"
+      (addComment)="addComment.emit($event)"
+    ></app-comment-input>
+  </div>
+
+  <app-comment-list
+    [comments]="comments"
+    [currentUser]="currentUser"
+    (deleteComment)="deleteComment.emit($event)"
+  ></app-comment-list>
+</div>
+
+<ng-template #signedOut>
+  <div class="col-xs-12 col-md-8 offset-md-2">
+    <p>
+      <a routerLink="/login">Sign in</a>
+      &nbsp;or&nbsp;
+      <a routerLink="/register">sign up</a>
+      &nbsp;to add comments on this article.
+    </p>
+
+    <app-comment-list
+      [comments]="comments"
+      [currentUser]="currentUser"
+      (deleteComment)="deleteComment.emit($event)"
+    ></app-comment-list>
+  </div>
+</ng-template>

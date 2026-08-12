@@ -1,0 +1,42 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <div class="article-page" *ngIf="vm.article as article">
+    <div class="banner">
+      <div class="container">
+        <h1>{{ article.title }}</h1>
+        <app-article-meta
+          [article]="article"
+          [canModify]="vm.canModify"
+          (deleteArticle)="deleteArticle()"
+        ></app-article-meta>
+      </div>
+    </div>
+
+    <div class="container page">
+      <div class="row article-content">
+        <div class="col-xs-12">
+          <div [innerHTML]="article.body | markdown"></div>
+
+          <ul class="tag-list">
+            <li class="tag-default tag-pill tag-outline" *ngFor="let tag of article.tagList">
+              {{ tag }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="article-actions"></div>
+
+      <div class="row">
+        <app-comment-container
+          [comments]="vm.comments"
+          [errors]="vm.commentErrors"
+          [currentUser]="vm.currentUser"
+          (addComment)="addComment($event)"
+          (deleteComment)="deleteComment($event)"
+        ></app-comment-container>
+      </div>
+    </div>
+  </div>
+</ng-container>

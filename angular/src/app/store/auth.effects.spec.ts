@@ -9,6 +9,7 @@ import { filter, firstValueFrom, take } from 'rxjs';
 import { routes } from '../app.routes';
 import { API_ROOT } from '../core/api.service';
 import { JwtService } from '../core/jwt.service';
+import { Article } from '../core/models';
 import * as types from './action-types';
 import { loginPageUnloaded, loginRequested } from './auth.actions';
 import { authEffects } from './auth.effects';
@@ -42,6 +43,9 @@ describe('auth effects', () => {
     TestBed.inject(Actions).subscribe((action) => dispatched.push(action));
     window.localStorage.removeItem('jwt');
   });
+
+  /** The login specs persist a jwt, which leaks into any suite that runs afterwards. */
+  afterEach(() => window.localStorage.removeItem('jwt'));
 
   const types_of = () => dispatched.map((action) => action.type);
 
@@ -77,7 +81,7 @@ describe('auth effects', () => {
   it('navigates on redirectTo and then clears it, as App.componentWillReceiveProps did', async () => {
     const router = TestBed.inject(Router);
 
-    store.dispatch(articleSubmitted({ payload: { article: { slug: 'my-slug' } } }));
+    store.dispatch(articleSubmitted({ payload: { article: { slug: 'my-slug' } as Article } }));
     await firstValueFrom(
       router.events.pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),

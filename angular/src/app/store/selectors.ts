@@ -1,5 +1,6 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 
+import { ArticleState } from './article.reducer';
 import { AuthState } from './auth.reducer';
 import { CommonState } from './common.reducer';
 import { SettingsState } from './settings.reducer';
@@ -7,6 +8,20 @@ import { SettingsState } from './settings.reducer';
 export const selectAuth = createFeatureSelector<AuthState>('auth');
 export const selectCommon = createFeatureSelector<CommonState>('common');
 export const selectSettings = createFeatureSelector<SettingsState>('settings');
+export const selectArticleState = createFeatureSelector<ArticleState>('article');
+
+export const selectArticle = createSelector(
+  selectArticleState,
+  (article) => article.article ?? null,
+);
+export const selectArticleComments = createSelector(
+  selectArticleState,
+  (article) => article.comments ?? [],
+);
+export const selectArticleCommentErrors = createSelector(
+  selectArticleState,
+  (article) => article.commentErrors ?? null,
+);
 
 export const selectAuthErrors = createSelector(selectAuth, (auth) => auth.errors ?? null);
 export const selectAuthInProgress = createSelector(selectAuth, (auth) => !!auth.inProgress);

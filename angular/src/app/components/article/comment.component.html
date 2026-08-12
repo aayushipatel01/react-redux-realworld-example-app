@@ -1,0 +1,23 @@
+<div class="card">
+  <div class="card-block">
+    <p class="card-text">{{ comment.body }}</p>
+  </div>
+  <div class="card-footer">
+    <a [routerLink]="['/@' + comment.author.username]" class="comment-author">
+      <img
+        [src]="comment.author.image"
+        class="comment-author-img"
+        [alt]="comment.author.username"
+      />
+    </a>
+    &nbsp;
+    <a [routerLink]="['/@' + comment.author.username]" class="comment-author">
+      {{ comment.author.username }}
+    </a>
+    <span class="date-posted">{{ postedAt }}</span>
+    <app-delete-button
+      [show]="show"
+      (delete)="deleteComment.emit(comment.id)"
+    ></app-delete-button>
+  </div>
+</div>
