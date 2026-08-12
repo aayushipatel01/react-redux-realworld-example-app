@@ -18,9 +18,8 @@ import {
   homePageUnloaded,
   profileFavoritesPageUnloaded,
   profilePageUnloaded,
-  settingsPageUnloaded,
-  settingsSaved,
 } from './common.actions';
+import { settingsPageUnloaded, settingsSaved } from './settings.actions';
 
 /** Ported from src/reducers/common.js. */
 export interface CommonState {

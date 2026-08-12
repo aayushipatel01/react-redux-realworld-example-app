@@ -11,14 +11,21 @@ import { tokenInterceptor } from './core/token.interceptor';
 import { authEffects } from './store/auth.effects';
 import { authReducer } from './store/auth.reducer';
 import { commonReducer } from './store/common.reducer';
+import { settingsEffects } from './store/settings.effects';
+import { settingsReducer } from './store/settings.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes, withComponentInputBinding()),
     provideHttpClient(withInterceptors([tokenInterceptor])),
-    provideStore({ auth: authReducer, common: commonReducer, router: routerReducer }),
-    provideEffects(authEffects),
+    provideStore({
+      auth: authReducer,
+      common: commonReducer,
+      settings: settingsReducer,
+      router: routerReducer,
+    }),
+    provideEffects(authEffects, settingsEffects),
     provideRouterStore(),
     provideStoreDevtools({ logOnly: !isDevMode() }),
   ],

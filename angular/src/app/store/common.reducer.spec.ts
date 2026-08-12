@@ -14,10 +14,9 @@ import {
   homePageUnloaded,
   profileFavoritesPageUnloaded,
   profilePageUnloaded,
-  settingsPageUnloaded,
-  settingsSaved,
 } from './common.actions';
 import { commonInitialState, commonReducer } from './common.reducer';
+import { settingsPageUnloaded, settingsSaved } from './settings.actions';
 
 const user = { email: 'a@b.c', token: 'jwt-token', username: 'u' };
 

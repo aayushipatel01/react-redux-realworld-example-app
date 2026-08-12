@@ -4,6 +4,7 @@ import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { PlaceholderComponent } from './components/placeholder/placeholder.component';
 import { RegisterComponent } from './components/register/register.component';
+import { SettingsComponent } from './components/settings/settings.component';
 
 /**
  * React Router matched `/@:username` with the `@` inside the segment, which Angular's path
@@ -42,7 +43,7 @@ export const routes: Routes = [
   { path: 'editor/:slug', component: PlaceholderComponent, data: { title: 'Edit Article' } },
   // React named this param `:id`, but the value is the article slug.
   { path: 'article/:id', component: PlaceholderComponent, data: { title: 'Article' } },
-  { path: 'settings', component: PlaceholderComponent, data: { title: 'Settings' } },
+  { path: 'settings', component: SettingsComponent },
   {
     matcher: profileFavoritesMatcher,
     component: PlaceholderComponent,
