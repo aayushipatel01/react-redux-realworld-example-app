@@ -12,9 +12,8 @@ import {
   deleteArticle,
   editorPageUnloaded,
   homePageUnloaded,
-  profileFavoritesPageUnloaded,
-  profilePageUnloaded,
 } from './common.actions';
+import { profileFavoritesPageUnloaded, profilePageUnloaded } from './profile.actions';
 import { commonInitialState, commonReducer } from './common.reducer';
 import { settingsPageUnloaded, settingsSaved } from './settings.actions';
 
