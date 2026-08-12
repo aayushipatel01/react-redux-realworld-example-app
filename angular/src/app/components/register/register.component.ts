@@ -1,5 +1,6 @@
 import { AsyncPipe, NgIf } from '@angular/common';
 import { Component, OnDestroy, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, combineLatest, map } from 'rxjs';
@@ -30,7 +31,7 @@ interface RegisterViewModel {
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [AsyncPipe, NgIf, RouterLink, ListErrorsComponent],
+  imports: [AsyncPipe, NgIf, FormsModule, RouterLink, ListErrorsComponent],
   templateUrl: './register.component.html',
 })
 export class RegisterComponent implements OnDestroy {

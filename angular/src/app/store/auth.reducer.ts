@@ -27,7 +27,7 @@ export const authReducer = createReducer(
   on(login, register, (state, action): AuthState => ({
     ...state,
     inProgress: false,
-    errors: action.error ? (action.payload as ErrorResponse).errors : null,
+    errors: action.error ? (action.payload as ErrorResponse | null)?.errors ?? null : null,
   })),
   on(loginPageUnloaded, registerPageUnloaded, (): AuthState => ({})),
   on(asyncStart, (state, { subtype }): AuthState =>

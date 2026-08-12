@@ -1,5 +1,6 @@
 import { AsyncPipe, NgIf } from '@angular/common';
 import { Component, OnDestroy, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, combineLatest, map } from 'rxjs';
@@ -24,7 +25,7 @@ interface LoginViewModel {
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [AsyncPipe, NgIf, RouterLink, ListErrorsComponent],
+  imports: [AsyncPipe, NgIf, FormsModule, RouterLink, ListErrorsComponent],
   templateUrl: './login.component.html',
 })
 export class LoginComponent implements OnDestroy {
