@@ -3,6 +3,7 @@ import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { PlaceholderComponent } from './components/placeholder/placeholder.component';
+import { ProfileComponent } from './components/profile/profile.component';
 import { RegisterComponent } from './components/register/register.component';
 import { SettingsComponent } from './components/settings/settings.component';
 
@@ -46,9 +47,13 @@ export const routes: Routes = [
   { path: 'settings', component: SettingsComponent },
   {
     matcher: profileFavoritesMatcher,
-    component: PlaceholderComponent,
-    data: { title: 'Favorited Articles' },
+    component: ProfileComponent,
+    data: { title: 'Favorited Articles', favorites: true },
   },
-  { matcher: profileMatcher, component: PlaceholderComponent, data: { title: 'Profile' } },
+  {
+    matcher: profileMatcher,
+    component: ProfileComponent,
+    data: { title: 'Profile', favorites: false },
+  },
   { path: '**', redirectTo: '' },
 ];

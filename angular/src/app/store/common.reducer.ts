@@ -16,9 +16,8 @@ import {
   deleteArticle,
   editorPageUnloaded,
   homePageUnloaded,
-  profileFavoritesPageUnloaded,
-  profilePageUnloaded,
 } from './common.actions';
+import { profileFavoritesPageUnloaded, profilePageUnloaded } from './profile.actions';
 import { settingsPageUnloaded, settingsSaved } from './settings.actions';
 
 /** Ported from src/reducers/common.js. */

@@ -1,12 +1,23 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 
+import { Profile } from '../core/models';
 import { AuthState } from './auth.reducer';
 import { CommonState } from './common.reducer';
+import { ProfileState } from './profile.reducer';
 import { SettingsState } from './settings.reducer';
 
 export const selectAuth = createFeatureSelector<AuthState>('auth');
 export const selectCommon = createFeatureSelector<CommonState>('common');
 export const selectSettings = createFeatureSelector<SettingsState>('settings');
+export const selectProfileState = createFeatureSelector<ProfileState>('profile');
+
+/**
+ * `state.profile` in src/components/Profile.js. React rendered nothing until the profile
+ * had a username, which the empty initial state stands in for.
+ */
+export const selectProfile = createSelector(selectProfileState, (profile): Profile | null =>
+  profile.username ? (profile as Profile) : null,
+);
 
 export const selectAuthErrors = createSelector(selectAuth, (auth) => auth.errors ?? null);
 export const selectAuthInProgress = createSelector(selectAuth, (auth) => !!auth.inProgress);

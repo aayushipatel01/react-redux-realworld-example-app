@@ -1,0 +1,48 @@
+<div class="profile-page" *ngIf="vm$ | async as vm">
+  <ng-container *ngIf="vm.profile as profile">
+    <div class="user-info">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12 col-md-10 offset-md-1">
+            <img [src]="profile.image" class="user-img" [alt]="profile.username" />
+            <h4>{{ profile.username }}</h4>
+            <p>{{ profile.bio }}</p>
+
+            <a
+              *ngIf="vm.isUser"
+              routerLink="/settings"
+              class="btn btn-sm btn-outline-secondary action-btn"
+            >
+              <i class="ion-gear-a"></i> Edit Profile Settings
+            </a>
+            <app-follow-user-button
+              [isUser]="vm.isUser"
+              [user]="profile"
+              (follow)="onFollow($event)"
+              (unfollow)="onUnfollow($event)"
+            ></app-follow-user-button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 col-md-10 offset-md-1">
+          <div class="articles-toggle">
+            <app-profile-tabs
+              [username]="profile.username"
+              [favorites]="favorites"
+            ></app-profile-tabs>
+          </div>
+
+          <!--
+            src/components/Profile.js rendered <ArticleList /> here off state.articleList.
+            ArticleList/ArticlePreview/ListPagination and the articleList reducer belong to
+            the Home feed slice; <app-article-list> is slotted in once that lands.
+          -->
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

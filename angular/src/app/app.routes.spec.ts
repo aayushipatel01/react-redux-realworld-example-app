@@ -5,6 +5,7 @@ import { profileFavoritesMatcher, profileMatcher, routes } from './app.routes';
 import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { PlaceholderComponent } from './components/placeholder/placeholder.component';
+import { ProfileComponent } from './components/profile/profile.component';
 import { RegisterComponent } from './components/register/register.component';
 import { SettingsComponent } from './components/settings/settings.component';
 
@@ -40,11 +41,11 @@ describe('routes', () => {
     });
     expect(await resolve('/settings')).toEqual({ component: SettingsComponent, params: {} });
     expect(await resolve('/@jane')).toEqual({
-      component: PlaceholderComponent,
+      component: ProfileComponent,
       params: { username: 'jane' },
     });
     expect(await resolve('/@jane/favorites')).toEqual({
-      component: PlaceholderComponent,
+      component: ProfileComponent,
       params: { username: 'jane' },
     });
   });
