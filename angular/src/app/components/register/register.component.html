@@ -1,0 +1,56 @@
+<div class="auth-page" *ngIf="vm$ | async as vm">
+  <div class="container page">
+    <div class="row">
+      <div class="col-md-6 offset-md-3 col-xs-12">
+        <h1 class="text-xs-center">Sign Up</h1>
+        <p class="text-xs-center">
+          <a routerLink="/login">Have an account?</a>
+        </p>
+
+        <app-list-errors [errors]="vm.errors"></app-list-errors>
+
+        <form (ngSubmit)="submitForm(vm.username, vm.email, vm.password)">
+          <fieldset>
+            <fieldset class="form-group">
+              <input
+                class="form-control form-control-lg"
+                type="text"
+                placeholder="Username"
+                [value]="vm.username"
+                (input)="changeUsername($any($event.target).value)"
+              />
+            </fieldset>
+
+            <fieldset class="form-group">
+              <input
+                class="form-control form-control-lg"
+                type="email"
+                placeholder="Email"
+                [value]="vm.email"
+                (input)="changeEmail($any($event.target).value)"
+              />
+            </fieldset>
+
+            <fieldset class="form-group">
+              <input
+                class="form-control form-control-lg"
+                type="password"
+                placeholder="Password"
+                [value]="vm.password"
+                (input)="changePassword($any($event.target).value)"
+              />
+            </fieldset>
+
+            <button
+              class="btn btn-lg btn-primary pull-xs-right"
+              type="submit"
+              [disabled]="vm.inProgress"
+            >
+              Sign up
+            </button>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
