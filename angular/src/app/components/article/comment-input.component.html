@@ -1,0 +1,15 @@
+<form class="card comment-form" (ngSubmit)="createComment()">
+  <div class="card-block">
+    <textarea
+      class="form-control"
+      placeholder="Write a comment..."
+      [value]="body"
+      (input)="body = $any($event.target).value"
+      rows="3"
+    ></textarea>
+  </div>
+  <div class="card-footer">
+    <img [src]="currentUser.image" class="comment-author-img" [alt]="currentUser.username" />
+    <button class="btn btn-sm btn-primary" type="submit">Post Comment</button>
+  </div>
+</form>

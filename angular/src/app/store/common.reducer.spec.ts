@@ -1,3 +1,5 @@
+import { Article } from '../core/models';
+import { articlePageUnloaded, deleteArticle } from './article.actions';
 import {
   appLoad,
   login,
@@ -7,9 +9,7 @@ import {
   registerPageUnloaded,
 } from './auth.actions';
 import {
-  articlePageUnloaded,
   articleSubmitted,
-  deleteArticle,
   editorPageUnloaded,
   homePageUnloaded,
   profileFavoritesPageUnloaded,
@@ -61,7 +61,7 @@ describe('commonReducer', () => {
   it('redirects to the new article on ARTICLE_SUBMITTED', () => {
     const state = commonReducer(
       commonInitialState,
-      articleSubmitted({ payload: { article: { slug: 'how-to-train-your-dragon' } } }),
+      articleSubmitted({ payload: { article: { slug: 'how-to-train-your-dragon' } as Article } }),
     );
     expect(state.redirectTo).toBe('/article/how-to-train-your-dragon');
   });

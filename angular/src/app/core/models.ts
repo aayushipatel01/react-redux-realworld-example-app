@@ -10,16 +10,44 @@ export interface UserResponse {
   user: User;
 }
 
-/**
- * Only the field the `common` reducer reads; the article feature slice fills in the rest
- * when it is migrated.
- */
+export interface Profile {
+  username: string;
+  bio?: string | null;
+  image?: string | null;
+  following?: boolean;
+}
+
 export interface Article {
   slug: string;
+  title: string;
+  description: string;
+  body: string;
+  tagList: string[];
+  createdAt: string;
+  updatedAt: string;
+  favorited: boolean;
+  favoritesCount: number;
+  author: Profile;
 }
 
 export interface ArticleResponse {
   article: Article;
+}
+
+export interface Comment {
+  id: number;
+  body: string;
+  createdAt: string;
+  updatedAt: string;
+  author: Profile;
+}
+
+export interface CommentResponse {
+  comment: Comment;
+}
+
+export interface CommentsResponse {
+  comments: Comment[];
 }
 
 export interface ErrorResponse {

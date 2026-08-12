@@ -1,5 +1,6 @@
 import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 
+import { ArticleComponent } from './components/article/article.component';
 import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { PlaceholderComponent } from './components/placeholder/placeholder.component';
@@ -42,7 +43,7 @@ export const routes: Routes = [
   { path: 'editor', component: PlaceholderComponent, data: { title: 'New Post' } },
   { path: 'editor/:slug', component: PlaceholderComponent, data: { title: 'Edit Article' } },
   // React named this param `:id`, but the value is the article slug.
-  { path: 'article/:id', component: PlaceholderComponent, data: { title: 'Article' } },
+  { path: 'article/:id', component: ArticleComponent, data: { title: 'Article' } },
   { path: 'settings', component: SettingsComponent },
   {
     matcher: profileFavoritesMatcher,
