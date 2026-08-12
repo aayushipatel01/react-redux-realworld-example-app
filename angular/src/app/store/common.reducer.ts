@@ -1,0 +1,55 @@
+import { createReducer, on } from '@ngrx/store';
+
+import { User, UserResponse } from '../core/models';
+import {
+  appLoad,
+  login,
+  loginPageUnloaded,
+  logout,
+  redirect,
+  register,
+  registerPageUnloaded,
+} from './auth.actions';
+
+/** Ported from src/reducers/common.js (auth-relevant subset). */
+export interface CommonState {
+  appName: string;
+  token: string | null;
+  viewChangeCounter: number;
+  appLoaded?: boolean;
+  currentUser?: User | null;
+  redirectTo?: string | null;
+}
+
+export const commonInitialState: CommonState = {
+  appName: 'Conduit',
+  token: null,
+  viewChangeCounter: 0,
+};
+
+export const commonReducer = createReducer(
+  commonInitialState,
+  on(appLoad, (state, { token, payload }): CommonState => ({
+    ...state,
+    token: token || null,
+    appLoaded: true,
+    currentUser: payload ? payload.user : null,
+  })),
+  on(redirect, (state): CommonState => ({ ...state, redirectTo: null })),
+  on(logout, (state): CommonState => ({
+    ...state,
+    redirectTo: '/',
+    token: null,
+    currentUser: null,
+  })),
+  on(login, register, (state, action): CommonState => ({
+    ...state,
+    redirectTo: action.error ? null : '/',
+    token: action.error ? null : (action.payload as UserResponse).user.token,
+    currentUser: action.error ? null : (action.payload as UserResponse).user,
+  })),
+  on(loginPageUnloaded, registerPageUnloaded, (state): CommonState => ({
+    ...state,
+    viewChangeCounter: state.viewChangeCounter + 1,
+  })),
+);
