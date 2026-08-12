@@ -18,6 +18,10 @@ export const REGISTER_PAGE_UNLOADED = 'REGISTER_PAGE_UNLOADED';
 export const ASYNC_START = 'ASYNC_START';
 export const ASYNC_END = 'ASYNC_END';
 export const UPDATE_FIELD_AUTH = 'UPDATE_FIELD_AUTH';
+export const UPDATE_FIELD_EDITOR = 'UPDATE_FIELD_EDITOR';
+export const EDITOR_PAGE_LOADED = 'EDITOR_PAGE_LOADED';
+export const ADD_TAG = 'ADD_TAG';
+export const REMOVE_TAG = 'REMOVE_TAG';
 
 /**
  * In Redux a single action type carried a promise payload on the way in and the
@@ -29,3 +33,13 @@ export const APP_LOAD_REQUESTED = 'APP_LOAD_REQUESTED';
 export const LOGIN_REQUESTED = 'LOGIN_REQUESTED';
 export const REGISTER_REQUESTED = 'REGISTER_REQUESTED';
 export const SETTINGS_SAVED_REQUESTED = 'SETTINGS_SAVED_REQUESTED';
+export const EDITOR_PAGE_LOADED_REQUESTED = 'EDITOR_PAGE_LOADED_REQUESTED';
+export const ARTICLE_SUBMITTED_REQUESTED = 'ARTICLE_SUBMITTED_REQUESTED';
+
+/**
+ * React dispatched ARTICLE_SUBMITTED / EDITOR_PAGE_LOADED with `error: true` and the error
+ * body as payload, which made `common.js` read `payload.article.slug` off an error body and
+ * throw. The editor slice routes submit failures through their own type instead so the
+ * `common` reducer only ever sees a successful submission (see editor.effects.ts).
+ */
+export const ARTICLE_SUBMIT_FAILED = 'ARTICLE_SUBMIT_FAILED';

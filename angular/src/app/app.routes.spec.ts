@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, UrlSegment, provideRouter } from '@angular/router';
 
 import { profileFavoritesMatcher, profileMatcher, routes } from './app.routes';
+import { EditorComponent } from './components/editor/editor.component';
 import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { PlaceholderComponent } from './components/placeholder/placeholder.component';
@@ -29,9 +30,9 @@ describe('routes', () => {
     expect(await resolve('/')).toEqual({ component: HomeComponent, params: {} });
     expect(await resolve('/login')).toEqual({ component: LoginComponent, params: {} });
     expect(await resolve('/register')).toEqual({ component: RegisterComponent, params: {} });
-    expect(await resolve('/editor')).toEqual({ component: PlaceholderComponent, params: {} });
+    expect(await resolve('/editor')).toEqual({ component: EditorComponent, params: {} });
     expect(await resolve('/editor/my-slug')).toEqual({
-      component: PlaceholderComponent,
+      component: EditorComponent,
       params: { slug: 'my-slug' },
     });
     expect(await resolve('/article/my-slug')).toEqual({

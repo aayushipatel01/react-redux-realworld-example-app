@@ -2,11 +2,13 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 
 import { AuthState } from './auth.reducer';
 import { CommonState } from './common.reducer';
+import { EditorState } from './editor.reducer';
 import { SettingsState } from './settings.reducer';
 
 export const selectAuth = createFeatureSelector<AuthState>('auth');
 export const selectCommon = createFeatureSelector<CommonState>('common');
 export const selectSettings = createFeatureSelector<SettingsState>('settings');
+export const selectEditor = createFeatureSelector<EditorState>('editor');
 
 export const selectAuthErrors = createSelector(selectAuth, (auth) => auth.errors ?? null);
 export const selectAuthInProgress = createSelector(selectAuth, (auth) => !!auth.inProgress);
@@ -22,6 +24,18 @@ export const selectSettingsInProgress = createSelector(
   selectSettings,
   (settings) => !!settings.inProgress,
 );
+
+export const selectEditorArticleSlug = createSelector(selectEditor, (editor) => editor.articleSlug ?? '');
+export const selectEditorTitle = createSelector(selectEditor, (editor) => editor.title ?? '');
+export const selectEditorDescription = createSelector(
+  selectEditor,
+  (editor) => editor.description ?? '',
+);
+export const selectEditorBody = createSelector(selectEditor, (editor) => editor.body ?? '');
+export const selectEditorTagInput = createSelector(selectEditor, (editor) => editor.tagInput ?? '');
+export const selectEditorTagList = createSelector(selectEditor, (editor) => editor.tagList ?? []);
+export const selectEditorInProgress = createSelector(selectEditor, (editor) => !!editor.inProgress);
+export const selectEditorErrors = createSelector(selectEditor, (editor) => editor.errors ?? null);
 
 export const selectAppName = createSelector(selectCommon, (common) => common.appName);
 export const selectAppLoaded = createSelector(selectCommon, (common) => !!common.appLoaded);

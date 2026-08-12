@@ -10,11 +10,19 @@ export interface UserResponse {
   user: User;
 }
 
+/** The fields src/components/Editor.js sent to `Articles.create` / `Articles.update`. */
+export interface ArticleFields {
+  title: string;
+  description: string;
+  body: string;
+  tagList: string[];
+}
+
 /**
- * Only the field the `common` reducer reads; the article feature slice fills in the rest
- * when it is migrated.
+ * The `slug` the `common` reducer reads plus the fields the editor seeds its form from;
+ * the article feature slice fills in the rest when it is migrated.
  */
-export interface Article {
+export interface Article extends Partial<ArticleFields> {
   slug: string;
 }
 

@@ -13,8 +13,8 @@ import * as types from './action-types';
 import { loginPageUnloaded, loginRequested } from './auth.actions';
 import { authEffects } from './auth.effects';
 import { authReducer } from './auth.reducer';
-import { articleSubmitted } from './common.actions';
 import { commonReducer } from './common.reducer';
+import { articleSubmitted } from './editor.actions';
 import { selectRedirectTo } from './selectors';
 
 const ROOT = 'https://conduit.productionready.io/api';
@@ -42,6 +42,10 @@ describe('auth effects', () => {
     TestBed.inject(Actions).subscribe((action) => dispatched.push(action));
     window.localStorage.removeItem('jwt');
   });
+
+  // The login/register tests persist a jwt through `localStorageEffect`; leaving it behind
+  // makes specs that assume no stored token fail depending on the run order.
+  afterEach(() => window.localStorage.removeItem('jwt'));
 
   const types_of = () => dispatched.map((action) => action.type);
 

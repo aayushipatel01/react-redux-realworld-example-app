@@ -1,5 +1,6 @@
 import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 
+import { EditorComponent } from './components/editor/editor.component';
 import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { PlaceholderComponent } from './components/placeholder/placeholder.component';
@@ -39,8 +40,8 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
-  { path: 'editor', component: PlaceholderComponent, data: { title: 'New Post' } },
-  { path: 'editor/:slug', component: PlaceholderComponent, data: { title: 'Edit Article' } },
+  { path: 'editor', component: EditorComponent, data: { title: 'New Post' } },
+  { path: 'editor/:slug', component: EditorComponent, data: { title: 'Edit Article' } },
   // React named this param `:id`, but the value is the article slug.
   { path: 'article/:id', component: PlaceholderComponent, data: { title: 'Article' } },
   { path: 'settings', component: SettingsComponent },

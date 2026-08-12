@@ -11,6 +11,8 @@ import { tokenInterceptor } from './core/token.interceptor';
 import { authEffects } from './store/auth.effects';
 import { authReducer } from './store/auth.reducer';
 import { commonReducer } from './store/common.reducer';
+import { editorEffects } from './store/editor.effects';
+import { editorReducer } from './store/editor.reducer';
 import { settingsEffects } from './store/settings.effects';
 import { settingsReducer } from './store/settings.reducer';
 
@@ -22,10 +24,11 @@ export const appConfig: ApplicationConfig = {
     provideStore({
       auth: authReducer,
       common: commonReducer,
+      editor: editorReducer,
       settings: settingsReducer,
       router: routerReducer,
     }),
-    provideEffects(authEffects, settingsEffects),
+    provideEffects(authEffects, editorEffects, settingsEffects),
     provideRouterStore(),
     provideStoreDevtools({ logOnly: !isDevMode() }),
   ],

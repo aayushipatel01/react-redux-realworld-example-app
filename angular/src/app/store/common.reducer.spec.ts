@@ -8,14 +8,13 @@ import {
 } from './auth.actions';
 import {
   articlePageUnloaded,
-  articleSubmitted,
   deleteArticle,
-  editorPageUnloaded,
   homePageUnloaded,
   profileFavoritesPageUnloaded,
   profilePageUnloaded,
 } from './common.actions';
 import { commonInitialState, commonReducer } from './common.reducer';
+import { articleSubmitted, editorPageUnloaded } from './editor.actions';
 import { settingsPageUnloaded, settingsSaved } from './settings.actions';
 
 const user = { email: 'a@b.c', token: 'jwt-token', username: 'u' };

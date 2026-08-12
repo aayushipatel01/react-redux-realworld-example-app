@@ -12,13 +12,12 @@ import {
 } from './auth.actions';
 import {
   articlePageUnloaded,
-  articleSubmitted,
   deleteArticle,
-  editorPageUnloaded,
   homePageUnloaded,
   profileFavoritesPageUnloaded,
   profilePageUnloaded,
 } from './common.actions';
+import { articleSubmitted, editorPageUnloaded } from './editor.actions';
 import { settingsPageUnloaded, settingsSaved } from './settings.actions';
 
 /** Ported from src/reducers/common.js. */
