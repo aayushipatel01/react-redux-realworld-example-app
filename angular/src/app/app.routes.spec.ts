@@ -6,6 +6,7 @@ import { HomeComponent } from './components/home/home.component';
 import { LoginComponent } from './components/login/login.component';
 import { PlaceholderComponent } from './components/placeholder/placeholder.component';
 import { RegisterComponent } from './components/register/register.component';
+import { SettingsComponent } from './components/settings/settings.component';
 
 const segments = (...paths: string[]): UrlSegment[] =>
   paths.map((path) => new UrlSegment(path, {}));
@@ -37,7 +38,7 @@ describe('routes', () => {
       component: PlaceholderComponent,
       params: { id: 'my-slug' },
     });
-    expect(await resolve('/settings')).toEqual({ component: PlaceholderComponent, params: {} });
+    expect(await resolve('/settings')).toEqual({ component: SettingsComponent, params: {} });
     expect(await resolve('/@jane')).toEqual({
       component: PlaceholderComponent,
       params: { username: 'jane' },

@@ -1,0 +1,23 @@
+<div class="settings-page" *ngIf="vm$ | async as vm">
+  <div class="container page">
+    <div class="row">
+      <div class="col-md-6 offset-md-3 col-xs-12">
+        <h1 class="text-xs-center">Your Settings</h1>
+
+        <app-list-errors [errors]="vm.errors"></app-list-errors>
+
+        <app-settings-form
+          [currentUser]="vm.currentUser"
+          [inProgress]="vm.inProgress"
+          (submitForm)="submitForm($event)"
+        ></app-settings-form>
+
+        <hr />
+
+        <button class="btn btn-outline-danger" (click)="clickLogout()">
+          Or click here to logout.
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
