@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { Action, Store, provideStore } from '@ngrx/store';
 
 import * as types from '../../store/action-types';
-import { appLoad } from '../../store/auth.actions';
+import { appLoad, asyncStart } from '../../store/auth.actions';
 import { authReducer } from '../../store/auth.reducer';
 import { commonReducer } from '../../store/common.reducer';
 import { settingsReducer } from '../../store/settings.reducer';
@@ -37,6 +37,14 @@ describe('SettingsComponent', () => {
 
   it('seeds the form from the current user', () => {
     expect(inputs().map((input) => input.value)).toEqual(['', 'jane', 'hi', 'a@b.c', '']);
+  });
+
+  it('leaves the submit button enabled after the APP_LOAD request', () => {
+    (store.dispatch as jasmine.Spy).and.callThrough();
+    store.dispatch(asyncStart({ subtype: types.APP_LOAD }));
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('button[type=submit]').disabled).toBe(false);
   });
 
   it('dispatches SETTINGS_SAVED_REQUESTED without an empty password', () => {
