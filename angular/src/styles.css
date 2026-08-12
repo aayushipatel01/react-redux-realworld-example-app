@@ -1,1 +1,2 @@
-/* You can add global styles to this file, and also import other style files */
+/* Conduit stylesheet, vendored locally — see styles/conduit.css. */
+@import './styles/conduit.css';
