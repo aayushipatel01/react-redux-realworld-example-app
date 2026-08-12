@@ -6,9 +6,14 @@ import { settingsInitialState, settingsReducer } from './settings.reducer';
 const user = { email: 'a@b.c', token: 't', username: 'u' };
 
 describe('settingsReducer', () => {
-  it('sets inProgress on any ASYNC_START, as src/reducers/settings.js did', () => {
-    expect(settingsReducer(settingsInitialState, asyncStart({ subtype: types.APP_LOAD })))
-      .toEqual({ inProgress: true });
+  it('sets inProgress on ASYNC_START for SETTINGS_SAVED only', () => {
+    expect(
+      settingsReducer(settingsInitialState, asyncStart({ subtype: types.SETTINGS_SAVED })),
+    ).toEqual({ inProgress: true });
+    // APP_LOAD is skipTracking, so nothing would ever clear the flag again.
+    expect(settingsReducer(settingsInitialState, asyncStart({ subtype: types.APP_LOAD }))).toEqual(
+      settingsInitialState,
+    );
   });
 
   it('clears inProgress and errors on success', () => {
