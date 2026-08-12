@@ -1,0 +1,17 @@
+<div class="home-page" *ngIf="vm$ | async as vm">
+  <app-banner [token]="vm.token" [appName]="vm.appName"></app-banner>
+
+  <div class="container page">
+    <div class="row">
+      <app-main-view></app-main-view>
+
+      <div class="col-md-3">
+        <div class="sidebar">
+          <p>Popular Tags</p>
+
+          <app-tags [tags]="vm.tags" (clickTag)="clickTag($event)"></app-tags>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

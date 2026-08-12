@@ -1,0 +1,28 @@
+<div class="col-md-9" *ngIf="vm$ | async as vm">
+  <div class="feed-toggle">
+    <ul class="nav nav-pills outline-active">
+      <li class="nav-item" *ngIf="vm.token">
+        <a href="" [class]="vm.tab === 'feed' ? 'nav-link active' : 'nav-link'" (click)="clickTab($event, 'feed')">
+          Your Feed
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a href="" [class]="vm.tab === 'all' ? 'nav-link active' : 'nav-link'" (click)="clickTab($event, 'all')">
+          Global Feed
+        </a>
+      </li>
+
+      <li class="nav-item" *ngIf="vm.tag">
+        <a href="" class="nav-link active"> <i class="ion-pound"></i> {{ vm.tag }} </a>
+      </li>
+    </ul>
+  </div>
+
+  <app-article-list
+    [pager]="vm.pager"
+    [articles]="vm.articles"
+    [articlesCount]="vm.articlesCount"
+    [currentPage]="vm.currentPage"
+  ></app-article-list>
+</div>

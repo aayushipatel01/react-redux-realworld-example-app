@@ -15,10 +15,10 @@ import {
   articleSubmitted,
   deleteArticle,
   editorPageUnloaded,
-  homePageUnloaded,
   profileFavoritesPageUnloaded,
   profilePageUnloaded,
 } from './common.actions';
+import { homePageUnloaded } from './home.actions';
 import { settingsPageUnloaded, settingsSaved } from './settings.actions';
 
 /** Ported from src/reducers/common.js. */
