@@ -14,11 +14,15 @@ npm test      # karma/jasmine unit tests
 npm run build
 ```
 
-The upstream base URL from `src/agent.js` (`https://conduit.productionready.io/api`) is kept
-in `src/environments/environment.ts`. That public backend now redirects to
-`https://api.realworld.io/api`, which is currently returning HTTP 530, so point `apiRoot`
-at a reachable RealWorld API (e.g. `https://api.realworld.show/api`) or a local one to
-exercise the flows. `API_ROOT` is an `InjectionToken`, so tests can override it.
+`apiRoot` in `src/environments/environment.ts` points at `https://api.realworld.show/api`,
+the community-hosted RealWorld backend. The URL from `src/agent.js`
+(`https://conduit.productionready.io/api`) is offline: it redirects to
+`https://api.realworld.io/api`, which returns HTTP 530. `API_ROOT` is an `InjectionToken`,
+so tests and other environments can override it.
+
+The Conduit stylesheet is vendored at `src/styles/conduit.css` (imported from
+`src/styles.css`) because the `//demo.productionready.io/main.css` host referenced by
+`public/index.html` is offline too.
 
 ## The conversion pattern
 
