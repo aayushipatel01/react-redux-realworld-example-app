@@ -1,0 +1,42 @@
+<nav class="navbar navbar-light">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">{{ appName$ | async | lowercase }}</a>
+
+    <ul class="nav navbar-nav pull-xs-right" *ngIf="currentUser$ | async as currentUser; else loggedOut">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/">Home</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/editor"><i class="ion-compose"></i>&nbsp;New Post</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/settings"><i class="ion-gear-a"></i>&nbsp;Settings</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" [routerLink]="['/@' + currentUser.username]">
+          <img [src]="currentUser.image" class="user-pic" [alt]="currentUser.username" />
+          {{ currentUser.username }}
+        </a>
+      </li>
+    </ul>
+
+    <ng-template #loggedOut>
+      <ul class="nav navbar-nav pull-xs-right">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/login">Sign in</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/register">Sign up</a>
+        </li>
+      </ul>
+    </ng-template>
+  </div>
+</nav>

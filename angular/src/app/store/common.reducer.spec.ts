@@ -1,4 +1,22 @@
-import { login, loginPageUnloaded, logout, redirect } from './auth.actions';
+import {
+  appLoad,
+  login,
+  loginPageUnloaded,
+  logout,
+  redirect,
+  registerPageUnloaded,
+} from './auth.actions';
+import {
+  articlePageUnloaded,
+  articleSubmitted,
+  deleteArticle,
+  editorPageUnloaded,
+  homePageUnloaded,
+  profileFavoritesPageUnloaded,
+  profilePageUnloaded,
+  settingsPageUnloaded,
+  settingsSaved,
+} from './common.actions';
 import { commonInitialState, commonReducer } from './common.reducer';
 
 const user = { email: 'a@b.c', token: 'jwt-token', username: 'u' };
@@ -29,7 +47,50 @@ describe('commonReducer', () => {
     expect(commonReducer(loggedOut, redirect()).redirectTo).toBeNull();
   });
 
-  it('increments viewChangeCounter on page unload', () => {
-    expect(commonReducer(commonInitialState, loginPageUnloaded()).viewChangeCounter).toBe(1);
+  it('sets appLoaded, token and currentUser on APP_LOAD', () => {
+    const state = commonReducer(commonInitialState, appLoad({ token: 'jwt-token', payload: { user } }));
+    expect(state).toEqual(
+      jasmine.objectContaining({ appLoaded: true, token: 'jwt-token', currentUser: user }),
+    );
+  });
+
+  it('sets appLoaded with a null currentUser when APP_LOAD has no payload', () => {
+    const state = commonReducer(commonInitialState, appLoad({ token: null, payload: null }));
+    expect(state).toEqual(jasmine.objectContaining({ appLoaded: true, token: null, currentUser: null }));
+  });
+
+  it('redirects to the new article on ARTICLE_SUBMITTED', () => {
+    const state = commonReducer(
+      commonInitialState,
+      articleSubmitted({ payload: { article: { slug: 'how-to-train-your-dragon' } } }),
+    );
+    expect(state.redirectTo).toBe('/article/how-to-train-your-dragon');
+  });
+
+  it('updates currentUser on SETTINGS_SAVED and clears it on error', () => {
+    const saved = commonReducer(commonInitialState, settingsSaved({ payload: { user } }));
+    expect(saved).toEqual(jasmine.objectContaining({ currentUser: user, redirectTo: '/' }));
+
+    const failed = commonReducer(saved, settingsSaved({ payload: null, error: true }));
+    expect(failed).toEqual(jasmine.objectContaining({ currentUser: null, redirectTo: null }));
+  });
+
+  it('redirects home on DELETE_ARTICLE', () => {
+    expect(commonReducer(commonInitialState, deleteArticle()).redirectTo).toBe('/');
+  });
+
+  it('increments viewChangeCounter on every page unload action', () => {
+    const unloads = [
+      articlePageUnloaded(),
+      editorPageUnloaded(),
+      homePageUnloaded(),
+      profilePageUnloaded(),
+      profileFavoritesPageUnloaded(),
+      settingsPageUnloaded(),
+      loginPageUnloaded(),
+      registerPageUnloaded(),
+    ];
+    const state = unloads.reduce(commonReducer, commonInitialState);
+    expect(state.viewChangeCounter).toBe(unloads.length);
   });
 });
