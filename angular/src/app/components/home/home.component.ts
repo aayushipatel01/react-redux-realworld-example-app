@@ -1,38 +1,59 @@
-import { AsyncPipe, LowerCasePipe, NgIf } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { AsyncPipe, NgIf } from '@angular/common';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
+import { Observable, combineLatest, map, take } from 'rxjs';
 
-import { selectAppName, selectCurrentUser } from '../../store/selectors';
+import { Pager } from '../../core/models';
+import {
+  applyTagFilterRequested,
+  homePageLoadedRequested,
+  homePageUnloaded,
+} from '../../store/home.actions';
+import { selectAppName, selectHomeTags, selectToken } from '../../store/selectors';
+import { BannerComponent } from './banner.component';
+import { MainViewComponent } from './main-view.component';
+import { TagsComponent } from './tags.component';
 
-/**
- * Placeholder landing page so the post-login `redirectTo: '/'` has a target.
- * src/components/Home is ported in a later task.
- */
+interface HomeViewModel {
+  appName: string;
+  token: string | null;
+  tags: string[] | null;
+}
+
+/** Ported from src/components/Home/index.js. */
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [AsyncPipe, LowerCasePipe, NgIf, RouterLink],
-  template: `
-    <div class="home-page">
-      <div class="banner">
-        <div class="container">
-          <h1 class="logo-font">{{ appName$ | async | lowercase }}</h1>
-          <p>A place to share your knowledge.</p>
-        </div>
-      </div>
-      <div class="container page">
-        <p *ngIf="currentUser$ | async as user">Signed in as {{ user.username }}.</p>
-        <p *ngIf="!(currentUser$ | async)">
-          <a routerLink="/login">Sign in</a> or <a routerLink="/register">Sign up</a>.
-        </p>
-      </div>
-    </div>
-  `,
+  imports: [AsyncPipe, NgIf, BannerComponent, MainViewComponent, TagsComponent],
+  templateUrl: './home.component.html',
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit, OnDestroy {
   private readonly store = inject(Store);
 
-  readonly appName$ = this.store.select(selectAppName);
-  readonly currentUser$ = this.store.select(selectCurrentUser);
+  readonly vm$: Observable<HomeViewModel> = combineLatest([
+    this.store.select(selectAppName),
+    this.store.select(selectToken),
+    this.store.select(selectHomeTags),
+  ]).pipe(map(([appName, token, tags]) => ({ appName, token, tags })));
+
+  /** `componentWillMount` chose the tab and the pager from the presence of a token. */
+  ngOnInit(): void {
+    this.store
+      .select(selectToken)
+      .pipe(take(1))
+      .subscribe((token) => {
+        const tab = token ? 'feed' : 'all';
+        const pager: Pager = token ? { type: 'feed' } : { type: 'all' };
+
+        this.store.dispatch(homePageLoadedRequested({ tab, pager }));
+      });
+  }
+
+  clickTag(tag: string): void {
+    this.store.dispatch(applyTagFilterRequested({ tag }));
+  }
+
+  ngOnDestroy(): void {
+    this.store.dispatch(homePageUnloaded());
+  }
 }

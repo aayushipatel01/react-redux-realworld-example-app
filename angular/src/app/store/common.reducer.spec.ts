@@ -11,11 +11,11 @@ import {
   articleSubmitted,
   deleteArticle,
   editorPageUnloaded,
-  homePageUnloaded,
   profileFavoritesPageUnloaded,
   profilePageUnloaded,
 } from './common.actions';
 import { commonInitialState, commonReducer } from './common.reducer';
+import { homePageUnloaded } from './home.actions';
 import { settingsPageUnloaded, settingsSaved } from './settings.actions';
 
 const user = { email: 'a@b.c', token: 'jwt-token', username: 'u' };
