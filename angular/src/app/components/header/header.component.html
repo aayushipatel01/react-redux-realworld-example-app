@@ -17,7 +17,12 @@
 
       <li class="nav-item">
         <a class="nav-link" [routerLink]="['/@' + currentUser.username]">
-          <img [src]="currentUser.image" class="user-pic" [alt]="currentUser.username" />
+          <img
+            *ngIf="currentUser.image"
+            [src]="currentUser.image"
+            class="user-pic"
+            [alt]="currentUser.username"
+          />
           {{ currentUser.username }}
         </a>
       </li>
